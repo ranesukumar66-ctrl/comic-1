@@ -1,0 +1,468 @@
+/* ==========================================================================
+   COMIC DASHBOARD - POP-ART / COMIC BOOK THEME
+   ========================================================================== */
+:root {
+  --color-yellow: #FFD600;
+  --color-red: #E53935;
+  --color-blue: #1E88E5;
+  --color-paper: #FFF8E1;
+  --color-ink: #000000;
+  --color-white: #FFFFFF;
+  --color-halftone: rgba(0, 0, 0, 0.08);
+
+  --font-heading: 'Bangers', cursive, sans-serif;
+  --font-body: 'Comic Neue', 'Patrick Hand', cursive, sans-serif;
+
+  --border-thick: 4px solid var(--color-ink);
+  --border-med: 3px solid var(--color-ink);
+  --shadow-hard: 6px 6px 0 var(--color-ink);
+  --shadow-hard-sm: 4px 4px 0 var(--color-ink);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-body);
+  font-weight: 700;
+  color: var(--color-ink);
+  background-color: var(--color-paper);
+  background-image: radial-gradient(var(--color-halftone) 1.5px, transparent 1.5px);
+  background-size: 12px 12px;
+  min-height: 100vh;
+}
+
+/* Header & Starburst Logo */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  background-color: var(--color-yellow);
+  border-bottom: var(--border-thick);
+  box-shadow: 0 4px 0 var(--color-ink);
+}
+
+.logo-starburst {
+  position: relative;
+  display: inline-block;
+  padding: 0.45rem 1.4rem;
+  background: var(--color-red);
+  border: var(--border-thick);
+  box-shadow: var(--shadow-hard-sm);
+  transform: rotate(-2deg);
+}
+
+.logo-starburst::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  background: var(--color-blue);
+  border: var(--border-med);
+  z-index: -1;
+  transform: rotate(3deg);
+}
+
+.logo-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+  color: var(--color-yellow);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  -webkit-text-stroke: 1.5px var(--color-ink);
+  text-shadow: 3px 3px 0 var(--color-ink);
+  line-height: 1;
+}
+
+.count-badge {
+  background-color: var(--color-white);
+  border: var(--border-med);
+  box-shadow: var(--shadow-hard-sm);
+  padding: 0.4rem 0.9rem;
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  letter-spacing: 1px;
+}
+
+/* Container & Search */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+.controls-bar {
+  margin-bottom: 2rem;
+  padding: 0.9rem;
+  background-color: var(--color-white);
+  border: var(--border-thick);
+  box-shadow: var(--shadow-hard);
+}
+
+.comic-input {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 0.6rem 0.9rem;
+  border: var(--border-med);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  box-shadow: 3px 3px 0 var(--color-ink);
+  outline: none;
+}
+
+.comic-input:focus {
+  background-color: var(--color-white);
+  box-shadow: 4px 4px 0 var(--color-blue);
+}
+
+/* Comic Grid & Cards */
+.comic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 2rem 1.5rem;
+}
+
+.comic-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: var(--color-ink);
+  background-color: var(--color-white);
+  border: var(--border-thick);
+  box-shadow: var(--shadow-hard);
+  transform: rotate(-1.5deg);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  overflow: hidden;
+}
+
+.comic-card:nth-child(even) {
+  transform: rotate(1.5deg);
+}
+
+.comic-card:hover {
+  transform: rotate(0deg) translateY(-6px);
+  box-shadow: 10px 10px 0 var(--color-ink);
+  z-index: 2;
+}
+
+.comic-cover-wrap {
+  aspect-ratio: 2 / 3;
+  background-color: var(--color-ink);
+  border-bottom: var(--border-thick);
+  overflow: hidden;
+}
+
+.comic-cover-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.comic-card-title {
+  padding: 0.85rem;
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-align: center;
+  background-color: var(--color-yellow);
+}
+
+/* Speech Bubble Empty State */
+.speech-bubble {
+  position: relative;
+  background-color: var(--color-white);
+  border: var(--border-thick);
+  box-shadow: var(--shadow-hard);
+  padding: 1.5rem 2rem;
+  max-width: 480px;
+  margin: 3rem auto;
+  text-align: center;
+}
+
+.speech-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 16px solid transparent;
+  border-right: 16px solid transparent;
+  border-top: 22px solid var(--color-ink);
+}
+
+.speech-bubble::before {
+  content: "";
+  position: absolute;
+  bottom: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 12px solid transparent;
+  border-right: 12px solid transparent;
+  border-top: 17px solid var(--color-white);
+  z-index: 1;
+}
+
+.speech-bubble h2 {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  margin: 0 0 0.5rem;
+  text-transform: uppercase;
+}
+
+/* In-Dashboard Viewer Modal */
+.viewer-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background-color: var(--color-ink);
+  flex-direction: column;
+}
+
+.viewer-modal.active {
+  display: flex;
+}
+
+.viewer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.65rem 1rem;
+  background-color: var(--color-yellow);
+  border-bottom: var(--border-thick);
+}
+
+.viewer-title {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.viewer-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn-comic {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-ink);
+  background-color: var(--color-white);
+  border: var(--border-med);
+  box-shadow: 3px 3px 0 var(--color-ink);
+  padding: 0.35rem 0.85rem;
+  cursor: pointer;
+}
+
+.btn-comic.btn-blue {
+  background-color: var(--color-blue);
+  color: var(--color-white);
+}
+
+.viewer-frame {
+  flex: 1;
+  width: 100%;
+  border: none;
+  background-color: var(--color-white);
+}
+
+/* Add Comic Modal */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.add-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background-color: rgba(0, 0, 0, 0.72);
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.add-modal.active {
+  display: flex;
+}
+
+.add-modal-card {
+  width: 100%;
+  max-width: 460px;
+  background-color: var(--color-white);
+  border: var(--border-thick);
+  box-shadow: 8px 8px 0 var(--color-ink);
+  padding: 1.5rem;
+}
+
+.add-modal-card h2 {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  text-transform: uppercase;
+  margin: 0 0 1rem;
+}
+
+.form-field {
+  margin-bottom: 0.9rem;
+}
+
+.form-field label {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  letter-spacing: 0.8px;
+  margin-bottom: 0.3rem;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: flex-end;
+  margin-top: 1.1rem;
+}
+
+.btn-comic.btn-yellow {
+  background-color: var(--color-yellow);
+}
+
+.drop-zone {
+  border: 3px dashed var(--color-ink);
+  background-color: var(--color-paper);
+  padding: 1rem;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.drop-zone.drag-over {
+  background-color: var(--color-yellow);
+}
+
+.drop-zone img {
+  max-height: 120px;
+  margin-top: 0.5rem;
+  border: 2px solid var(--color-ink);
+}
+
+/* Long-Press Image Preview Overlay */
+.preview-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  background-color: rgba(0, 0, 0, 0.85);
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.preview-overlay.active {
+  display: flex;
+}
+
+.preview-overlay-card {
+  max-width: 90vw;
+  max-height: 90vh;
+  background-color: var(--color-white);
+  border: var(--border-thick);
+  box-shadow: 10px 10px 0 var(--color-ink);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.preview-overlay-card img {
+  max-width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+  display: block;
+  background-color: var(--color-ink);
+}
+
+.preview-overlay-title {
+  padding: 0.75rem 1rem;
+  background-color: var(--color-yellow);
+  border-top: var(--border-thick);
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* Category Folders Bar */
+.folders-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1.5rem;
+}
+
+.folder-chip {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  background-color: var(--color-white);
+  color: var(--color-ink);
+  border: var(--border-med);
+  box-shadow: var(--shadow-hard-sm);
+  padding: 0.4rem 0.9rem;
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.12s ease;
+}
+
+.folder-chip.active {
+  background-color: var(--color-yellow);
+}
+
+.folder-chip.drag-over {
+  background-color: var(--color-blue);
+  color: var(--color-white);
+  transform: scale(1.06);
+}
+
+.folder-chip.new-folder {
+  background-color: var(--color-red);
+  color: var(--color-white);
+}
+
+.folder-del {
+  margin-left: 0.45rem;
+  font-weight: 900;
+  color: var(--color-red);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .comic-card {
+    transition: none !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .site-header {
+    justify-content: center;
+  }
+  .comic-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1.25rem 1rem;
+  }
+}
